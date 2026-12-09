@@ -37,13 +37,13 @@ public class AccesoLibre extends Membrecia{
     @Override
     public double calcularCostoMembresia() {
         double costo = 0;
-        if (horario_completo = true) {
-            costo += COSTO_BASE_COMPLETO;
+        if (!horario_completo) {
+            costo = COSTO_BASE_COMPLETO * getMeses();
                 if (!casillero){
                 costo += CARGO_CASILLERO;
                 }
-        } else if (horario_villa = true) {
-            costo += COSTO_BASE_VILLA;
+        } else if (!horario_villa) {
+            costo = COSTO_BASE_VILLA * getMeses();
                 if (!casillero){
                     costo += CARGO_CASILLERO;
                 }
