@@ -1,6 +1,6 @@
 package cl.duoc.FuerzaAndina.Model;
 
-public class Personalizada extends Membrecia {
+public class Personalizada extends Membrecia implements Agendable {
 
     public static final String TIPO = "Perzonalizada";
     public static final int SESIONES_MINIMAS = 4;
@@ -45,5 +45,11 @@ public class Personalizada extends Membrecia {
             costo = costo + (CARGO_POR_SESION * sesiones);
         }
         return costo;
+    }
+
+    @Override
+    public int sesionesSemanales() {
+        int sesionesmensuales = SESIONES_MAXIMAS - sesiones;
+        return sesionesmensuales;
     }
 }
